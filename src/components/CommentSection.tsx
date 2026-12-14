@@ -22,7 +22,7 @@ interface Comment {
 
 interface CommentSectionProps {
   experienceId: string;
-  onCommentCountUpdate: (count: number) => void;
+  onCommentCountUpdate?: (count: number) => void;
 }
 
 export default function CommentSection({
@@ -39,7 +39,7 @@ export default function CommentSection({
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   useEffect(() => {
-    onCommentCountUpdate(comments.length);
+    onCommentCountUpdate?.(comments.length);
   }, [comments.length, onCommentCountUpdate]);
 
   const handleCommentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -92,7 +92,8 @@ export default function CommentSection({
         <div className="relative flex-1">
           <Input
             className="w-full bg-gray-100 dark:bg-gray-800 border-none pr-10"
-            placeholder="Write a comment..."
+            aria-label="Local comment"
+            placeholder="Write a local comment…"
             value={comment}
             onChange={handleCommentChange}
           />
