@@ -2,10 +2,10 @@ import { PersonalData } from '@/types/types';
 
 const personalData: PersonalData = {
   name: 'Sathwik Amburi',
-  jobTitle: 'Software Engineer',
+  jobTitle: 'Doctoral researcher',
   location: 'München, Germany',
   phone: '+49 XXXXXXXXXXXX',
-  email: 'sathwik.amburi@tum.de',
+  email: 'sathwik.amburi@gmail.com',
   avatar: '/avatar.png',
   programmingLanguages: [
     {
@@ -161,14 +161,24 @@ const personalData: PersonalData = {
   ],
   experiences: [
     {
+      id: 'doctoral',
+      type: 'Experience',
+      company: 'Siemens AG and Universität der Bundeswehr München',
+      location: 'Munich, Germany',
+      jobTitle: 'Doctoral researcher',
+      date: 'April 2025 – Present',
+      description:
+        'Studies how developers use generative AI during code review and how organizations can support secure software development.',
+    },
+    {
       id: '1',
       type: 'Experience',
       company: 'Siemens AG',
       location: 'München, Germany',
       jobTitle: 'Working Student, Cyber Security',
-      date: 'April 2023 – Present',
+      date: 'April 2023 – March 2025',
       description:
-        'Contributing to the development of an education platform for secure code writing, focusing on Rust. Conducting research on security vulnerabilities in Rust and identifying examples of Unsafe Rust code vulnerable to various attacks.',
+        'Developed secure-coding training materials and researched examples of unsafe Rust for an education platform.',
     },
     {
       id: '2',
@@ -176,7 +186,7 @@ const personalData: PersonalData = {
       company: 'Parloa',
       location: 'München, Germany',
       jobTitle: 'Frontend Developer (UI/UX)',
-      date: 'October 2023 – February 2024',
+      date: 'October 2023 – March 2024',
       description:
         "Developed a Simulation Modal for streamlined simulations. Led design and implementation of user interfaces for Parloa's AI platform, focusing on dynamic interaction for monitoring and testing of self-improving LLM bots.",
     },
@@ -204,12 +214,20 @@ const personalData: PersonalData = {
   education: [
     {
       type: 'Education',
+      institution: 'Universität der Bundeswehr München',
+      degree: 'Doctor of Philosophy (PhD), in progress',
+      date: 'April 2025 – Present',
+      location: 'Munich, Germany',
+      description: 'Doctoral research in collaboration with Siemens.',
+    },
+    {
+      type: 'Education',
       institution: 'Technische Universität München',
       degree: 'MSc. Informatics',
-      date: 'October 2021 – Present',
+      date: 'October 2021 – February 2025',
       location: 'München, Germany',
       description:
-        'Focusing on advanced topics in software engineering, artificial intelligence, and cyber security.',
+        'Master’s thesis on privacy risks in general-purpose AI systems.',
     },
     {
       type: 'Education',
@@ -264,6 +282,45 @@ const personalData: PersonalData = {
     },
   ],
   publications: [
+    {
+      title:
+        'Is This Mission Possible? A Study on Developer Challenges in Using Generative AI for Secure Software Development in Industry',
+      featured: true,
+      publisher: 'IFIP SEC',
+      date: '3 June 2026',
+      description:
+        'First author. Survey of developers across nine secure-coding workshops.',
+      link: 'https://doi.org/10.1007/978-3-032-27993-4_1',
+    },
+    {
+      title:
+        'Enabling Secure Coding: Exploring GenAI for Developer Training and Education',
+      featured: true,
+      publisher: 'ICPEC',
+      date: '15 September 2025',
+      description:
+        'First author. Examines how developers use chatbot feedback during secure-coding training.',
+      link: 'https://doi.org/10.4230/OASIcs.ICPEC.2025.2',
+    },
+    {
+      title: 'Can Open Large Language Models Catch Vulnerabilities?',
+      featured: true,
+      publisher: 'ICPEC',
+      date: '15 September 2025',
+      description:
+        'Third author. Evaluates detection and classification of software vulnerabilities.',
+      link: 'https://doi.org/10.4230/OASIcs.ICPEC.2025.4',
+    },
+    {
+      title:
+        'Are We There Yet? On Security Vulnerabilities Produced by Open Source Generative AI Models and Its Implications for Security Education',
+      featured: true,
+      publisher: 'ICPEC',
+      date: '15 September 2025',
+      description:
+        'Third author. Studies generated code and the implications for security education.',
+      link: 'https://doi.org/10.4230/OASIcs.ICPEC.2025.9',
+    },
     {
       title:
         'May the Source Be with You: On ChatGPT, Cybersecurity, and Secure Coding',

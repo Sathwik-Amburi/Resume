@@ -30,18 +30,17 @@ export default function CommentSection({
   onCommentCountUpdate,
 }: CommentSectionProps) {
   const user = useUserStore((state) => state.user);
-  const [comments, setComments] = useState<Comment[]>([]);
+  const [comments, setComments] = useState<Comment[]>(() => {
+    if (typeof window === 'undefined') return [];
+    const stored = localStorage.getItem(`comments-${experienceId}`);
+    return stored ? JSON.parse(stored) : [];
+  });
   const [comment, setComment] = useState('');
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
   useEffect(() => {
-    const storedComments = localStorage.getItem(`comments-${experienceId}`);
-    if (storedComments) {
-      const parsedComments = JSON.parse(storedComments);
-      setComments(parsedComments);
-      onCommentCountUpdate(parsedComments.length);
-    }
-  }, [experienceId, onCommentCountUpdate]);
+    onCommentCountUpdate(comments.length);
+  }, [comments.length, onCommentCountUpdate]);
 
   const handleCommentChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setComment(e.target.value);
@@ -76,7 +75,6 @@ export default function CommentSection({
       `comments-${experienceId}`,
       JSON.stringify(updatedComments)
     );
-    onCommentCountUpdate(updatedComments.length);
     setComment('');
   };
 
