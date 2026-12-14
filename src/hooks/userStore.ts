@@ -4,7 +4,7 @@ import { persist } from 'zustand/middleware';
 interface User {
   id: string;
   name: string;
-  age: number;
+  age?: number;
   avatar: string;
 }
 

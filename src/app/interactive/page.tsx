@@ -1,101 +1,255 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
+import * as Tabs from '@radix-ui/react-tabs';
+import {
+  ArrowUpRight,
+  BookOpen,
+  BriefcaseBusiness,
+  CodeXml,
+  ExternalLink,
+  FileText,
+  GraduationCap,
+  Link2,
+  Mail,
+  MapPin,
+  MessageSquare,
+  NotebookPen,
+  UserRound,
+} from 'lucide-react';
 import { useState } from 'react';
-import ProfileInfo from '@/components/ProfileInfo';
-import EducationCard from '@/components/EducationCard';
-import Header from '@/components/Header';
-import personalData from '@/data/personalData';
-import SkillsSection from '@/components/SkillsSection';
-import ExperienceCard from '@/components/ExperienceCard';
-import ProjectCard from '@/components/ProjectCard';
-import PublicationCard from '@/components/PublicationCard';
+import dynamic from 'next/dynamic';
+import data from '@/data/personalData';
+import type { Experience, Skill } from '@/types/types';
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
+import './profile.css';
 
-export default function ResumePage() {
-  const [activeTab, setActiveTab] = useState('experience');
-
+const Comments = dynamic(() => import('@/components/CommentSection'));
+const sections = [
+  { name: 'Experience', Icon: BriefcaseBusiness },
+  { name: 'Education', Icon: GraduationCap },
+  { name: 'Projects', Icon: CodeXml },
+  { name: 'Publications', Icon: BookOpen },
+];
+function SkillGroup({ title, skills }: { title: string; skills: Skill[] }) {
   return (
-    <div className="bg-gray-100 dark:bg-gray-900 min-h-screen">
-      <Header
-        name={personalData.name}
-        avatar={personalData.avatar}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
-
-      <main className="max-w-7xl mx-auto px-4 py-8">
-        <div className="mt-8 flex flex-col md:flex-row gap-8">
-          <div className="w-full md:w-3/4 order-1 md:order-2">
-            <ProfileInfo
-              name={personalData.name}
-              location={personalData.location}
-              phone={personalData.phone}
-              email={personalData.email}
-              avatar={personalData.avatar}
-              github="https://github.com/Sathwik-Amburi"
-              linkedin="https://www.linkedin.com/in/sathwik-amburi/"
-            />
-            <div className="md:hidden mt-6">
-              <SkillsSection
-                title="Programming Languages"
-                skills={personalData.programmingLanguages}
-              />
-              <SkillsSection
-                title="Technologies"
-                skills={personalData.technologies}
-              />
-              {/* <SkillsSection
-                title="Soft Skills"
-                skills={personalData.softSkills}
-              /> */}
-            </div>
-            {activeTab === 'experience' && (
-              <div className="mt-6">
-                <h2 className="text-2xl font-bold mb-4">Experience</h2>
-                {personalData.experiences.map((exp, index) => (
-                  <ExperienceCard key={index} {...exp} />
+    <div className="skill-group">
+      <h3>{title}</h3>
+      <div className="chips">
+        {skills.map((skill) => (
+          <Dialog key={skill.name}>
+            <DialogTrigger className="chip">{skill.name}</DialogTrigger>
+            <DialogContent className="profile-dialog">
+              <DialogTitle>{skill.name}</DialogTitle>
+              <DialogDescription>
+                {skill.proficiency} · {skill.yearsOfExperience} years of
+                experience
+              </DialogDescription>
+              <h3>Projects</h3>
+              <ul>
+                {skill.projects.map((project) => (
+                  <li key={project}>{project}</li>
                 ))}
-              </div>
-            )}
-            {activeTab === 'education' && (
-              <div className="mt-6">
-                <h2 className="text-2xl font-bold mb-4">Education</h2>
-                {personalData.education.map((edu, index) => (
-                  <EducationCard key={index} {...edu} />
-                ))}
-              </div>
-            )}
-            {activeTab === 'projects' && (
-              <div className="mt-6">
-                <h2 className="text-2xl font-bold mb-4">Projects</h2>
-                {personalData.projects.map((project, index) => (
-                  <ProjectCard key={index} {...project} />
-                ))}
-              </div>
-            )}
-            {activeTab === 'publications' && (
-              <div className="mt-6">
-                <h2 className="text-2xl font-bold mb-4">Publications</h2>
-                {personalData.publications.map((publication, index) => (
-                  <PublicationCard key={index} {...publication} />
-                ))}
-              </div>
-            )}
+              </ul>
+              {skill.certifications.length > 0 && (
+                <>
+                  <h3>Certifications</h3>
+                  <ul>
+                    {skill.certifications.map((cert) => (
+                      <li key={cert}>{cert}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </DialogContent>
+          </Dialog>
+        ))}
+      </div>
+    </div>
+  );
+}
+function RoleCard({ item }: { item: Experience }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <article className="entry">
+      <div className="entry-org">
+        <BriefcaseBusiness aria-hidden="true" />
+        {item.company}
+      </div>
+      <h3>{item.jobTitle}</h3>
+      <p className="when">{item.date}</p>
+      <p>{item.description}</p>
+      <div className="notes">
+        <button aria-expanded={open} onClick={() => setOpen(!open)}>
+          <MessageSquare /> Local comments
+        </button>
+        {open && (
+          <>
+            <p>Saved only in this browser.</p>
+            <Comments experienceId={item.id} />
+          </>
+        )}
+      </div>
+    </article>
+  );
+}
+export default function Profile() {
+  return (
+    <div className="social">
+      <a className="social-skip" href="#profile-feed">
+        Skip to timeline
+      </a>
+      <div className="profile-bar">
+        <div>
+          <span>
+            <UserRound /> Professional profile
+          </span>
+          <Link href="/">
+            <FileText /> Printable résumé
+          </Link>
+        </div>
+      </div>
+      <main className="profile-wrap">
+        <section className="identity" aria-labelledby="profile-name">
+          <div className="cover" aria-hidden="true">
+            <i />
+            <b />
+            <em />
           </div>
-
-          <aside className="w-full md:w-1/4 space-y-6 order-2 md:order-1 hidden md:block gap-2">
-            <SkillsSection
-              title="Programming Languages"
-              skills={personalData.programmingLanguages}
+          <div className="identity-body">
+            <Image
+              className="portrait"
+              src="/portrait.webp"
+              width={112}
+              height={112}
+              priority
+              alt=""
             />
-            <SkillsSection
-              title="Technologies"
-              skills={personalData.technologies}
-            />
-            {/* <SkillsSection
-              title="Soft Skills"
-              skills={personalData.softSkills}
-            /> */}
+            <div className="identity-copy">
+              <h1 id="profile-name">{data.name}</h1>
+              <p className="position">Doctoral researcher</p>
+              <p>Siemens AG · Universität der Bundeswehr München</p>
+              <p className="place">
+                <MapPin /> Munich, Germany
+              </p>
+            </div>
+            <a className="email" href={'mailto:' + data.email}>
+              <Mail /> Contact
+            </a>
+          </div>
+        </section>
+        <div className="profile-grid">
+          <aside>
+            <section className="side-card">
+              <h2>Intro</h2>
+              <p>
+                I study how developers and organizations can use generative AI
+                to build software securely.
+              </p>
+              <div className="profile-links">
+                {[
+                  ['Website', 'https://sathwikamburi.com/'],
+                  ['GitHub', 'https://github.com/Sathwik-Amburi'],
+                  ['LinkedIn', 'https://www.linkedin.com/in/sathwik-amburi/'],
+                ].map(([label, url]) => (
+                  <a key={label} href={url}>
+                    <Link2 />
+                    {label}
+                    <ArrowUpRight />
+                  </a>
+                ))}
+              </div>
+            </section>
+            <section className="side-card skill-card">
+              <h2>Skills</h2>
+              <SkillGroup
+                title="Languages"
+                skills={data.programmingLanguages}
+              />
+              <SkillGroup title="Technologies" skills={data.technologies} />
+            </section>
           </aside>
+          <Tabs.Root
+            defaultValue="Experience"
+            id="profile-feed"
+            className="feed"
+          >
+            <Tabs.List aria-label="Profile sections" className="feed-tabs">
+              {sections.map(({ name, Icon }) => (
+                <Tabs.Trigger key={name} value={name}>
+                  <Icon />
+                  {name}
+                </Tabs.Trigger>
+              ))}
+            </Tabs.List>
+            {sections.map(({ name }) => (
+              <Tabs.Content key={name} value={name} className="feed-section">
+                <h2>{name === 'Experience' ? 'Career timeline' : name}</h2>
+                <div className="entries">
+                  {name === 'Experience' &&
+                    data.experiences.map((item) => (
+                      <RoleCard key={item.id} item={item} />
+                    ))}
+                  {name === 'Education' &&
+                    data.education.map((item) => (
+                      <article className="entry" key={item.degree}>
+                        <div className="entry-org">
+                          <GraduationCap />
+                          {item.institution}
+                        </div>
+                        <h3>{item.degree}</h3>
+                        <p className="when">
+                          {item.date} · {item.location}
+                        </p>
+                        <p>{item.description}</p>
+                      </article>
+                    ))}
+                  {name === 'Projects' &&
+                    data.projects.map((item) => (
+                      <article className="entry" key={item.name}>
+                        <div className="entry-org">
+                          <CodeXml />
+                          {item.role}
+                        </div>
+                        <h3>{item.name}</h3>
+                        <p className="when">{item.date}</p>
+                        <p>{item.description}</p>
+                        <div className="chips">
+                          {item.technologies.map((t) => (
+                            <span className="chip" key={t}>
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  {name === 'Publications' &&
+                    data.publications.map((item) => (
+                      <article className="entry" key={item.link}>
+                        <div className="entry-org">
+                          <NotebookPen />
+                          {item.publisher}
+                        </div>
+                        <h3>
+                          <a href={item.link}>
+                            {item.title} <ExternalLink />
+                          </a>
+                        </h3>
+                        <p className="when">{item.date}</p>
+                        <p>{item.description}</p>
+                      </article>
+                    ))}
+                </div>
+              </Tabs.Content>
+            ))}
+          </Tabs.Root>
         </div>
       </main>
     </div>
