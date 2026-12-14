@@ -15,17 +15,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Sathwik Amburi's Resume",
-  description: 'Facebook themed resume of Sathwik Amburi',
-  icons: {
-    icon: '/facebook.ico',
-    shortcut: '/facebook.ico',
-    apple: '/facebook.ico',
-    other: {
-      rel: 'apple-touch-icon-precomposed',
-      url: '/facebook.ico',
-    },
-  },
+  title: 'Sathwik Amburi · Résumé',
+  description: 'Research, software engineering experience, education and publications of Sathwik Amburi.',
+  icons: { icon: '/avatar.png' },
 };
 
 export default function RootLayout({

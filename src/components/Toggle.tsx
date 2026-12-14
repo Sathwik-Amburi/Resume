@@ -7,25 +7,14 @@ import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
 
 export default function ModeToggle() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  // useEffect to set the initial theme and mark the component as mounted
-  React.useEffect(() => {
-    setTheme('light');
-    setMounted(true);
-  }, [setTheme]);
-
+  const { resolvedTheme, setTheme } = useTheme();
   const toggleTheme = () => {
-    if (theme === 'light') {
+    if (resolvedTheme === 'light') {
       setTheme('dark');
     } else {
       setTheme('light');
     }
   };
-
-  // Prevent hydration mismatch by not rendering until mounted
-  if (!mounted) return null;
 
   return (
     <Button variant="outline" size="icon" onClick={toggleTheme}>

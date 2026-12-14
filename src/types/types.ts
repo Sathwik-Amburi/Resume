@@ -50,6 +50,7 @@ export interface Project {
 }
 
 export interface Publication {
+  featured?: boolean;
   title: string;
   publisher: string;
   date: string;
