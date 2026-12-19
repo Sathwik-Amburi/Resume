@@ -168,7 +168,7 @@ const personalData: PersonalData = {
       jobTitle: 'Doctoral researcher',
       date: 'April 2025 – Present',
       description:
-        'Studies how developers use generative AI during code review and how organizations can support secure software development.',
+        'Studies how developers use generative AI during code review and how organizations can support secure software development. The SERL Conference programme listed his talk “Building Secure Software with AI: Benefits, Risks, and Industry Lessons” on 20 November 2026.',
     },
     {
       id: '1',
@@ -179,6 +179,16 @@ const personalData: PersonalData = {
       date: 'April 2023 – March 2025',
       description:
         'Developed secure-coding training materials and researched examples of unsafe Rust for an education platform.',
+    },
+    {
+      id: 'siemens-mentoring',
+      type: 'Experience',
+      company: 'Siemens AG',
+      location: 'Munich, Germany',
+      jobTitle: 'Mentee, Siemens Mentoring Program',
+      date: 'January 2024 – September 2024',
+      description:
+        'Worked on an augmented-reality workflow for Hymer as part of the winning team at the Siemens Mentoring Program Hackathon.',
     },
     {
       id: '2',
@@ -282,6 +292,24 @@ const personalData: PersonalData = {
     },
   ],
   publications: [
+    {
+      title:
+        'Beyond Code Generation: Organizational Conditions for Sustainable AI Use in Software Development',
+      publisher: 'ICSOB 2026 · Conference programme',
+      date: '27 October 2026',
+      description:
+        'Fourth author. Listed as a full paper in the conference programme.',
+      link: 'https://icsob2026.github.io/program/',
+    },
+    {
+      title:
+        "Catching What the Borrow Checker Can't: Towards Serious Game-Based Security Training for Rust Developers (Short Paper)",
+      publisher: 'ICPEC 2026',
+      date: '22 July 2026',
+      description:
+        'Third author. Short paper on serious-game-based security training for Rust developers.',
+      link: 'https://doi.org/10.4230/OASIcs.ICPEC.2026.16',
+    },
     {
       title:
         'Is This Mission Possible? A Study on Developer Challenges in Using Generative AI for Secure Software Development in Industry',
