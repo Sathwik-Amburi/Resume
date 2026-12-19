@@ -75,14 +75,57 @@ function SkillGroup({ title, skills }: { title: string; skills: Skill[] }) {
     </div>
   );
 }
+const organizationMarks: Readonly<Record<string, readonly string[]>> = {
+  'Siemens AG and Universität der Bundeswehr München': ['siemens', 'unibw'],
+  'Siemens AG': ['siemens'],
+  Parloa: ['parloa'],
+  'Allianz GI': ['allianz-gi'],
+  'TUM - Lehrstuhl für Baurealisierung und Baurobotik': ['tum'],
+  'Universität der Bundeswehr München': ['unibw'],
+  'Technische Universität München': ['tum'],
+  'SRM Institute of Science and Technology': ['srm'],
+};
+
+function OrganizationLabel({
+  name,
+  Fallback,
+}: {
+  name: string;
+  Fallback: typeof BriefcaseBusiness;
+}) {
+  const marks = Object.hasOwn(organizationMarks, name)
+    ? organizationMarks[name]
+    : undefined;
+
+  return (
+    <div className="entry-org">
+      {marks ? (
+        <span className="entry-marks" aria-hidden="true">
+          {marks.map((mark) => (
+            <span className={`entry-mark entry-mark--${mark}`} key={mark}>
+              <Image
+                src={`/company/marks/${mark}.png`}
+                alt=""
+                width={64}
+                height={40}
+                unoptimized
+              />
+            </span>
+          ))}
+        </span>
+      ) : (
+        <Fallback aria-hidden="true" />
+      )}
+      <span>{name}</span>
+    </div>
+  );
+}
+
 function RoleCard({ item }: { item: Experience }) {
   const [open, setOpen] = useState(false);
   return (
     <article className="entry">
-      <div className="entry-org">
-        <BriefcaseBusiness aria-hidden="true" />
-        {item.company}
-      </div>
+      <OrganizationLabel name={item.company} Fallback={BriefcaseBusiness} />
       <h3>{item.jobTitle}</h3>
       <p className="when">{item.date}</p>
       <p>{item.description}</p>
@@ -200,10 +243,10 @@ export default function Profile() {
                   {name === 'Education' &&
                     data.education.map((item) => (
                       <article className="entry" key={item.degree}>
-                        <div className="entry-org">
-                          <GraduationCap />
-                          {item.institution}
-                        </div>
+                        <OrganizationLabel
+                          name={item.institution}
+                          Fallback={GraduationCap}
+                        />
                         <h3>{item.degree}</h3>
                         <p className="when">
                           {item.date} · {item.location}
